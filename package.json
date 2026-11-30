@@ -2,6 +2,7 @@
   "name": "moon-garden",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "An original, paper-cutout garden game in seven nights.",
   "scripts": {
     "dev": "node server.js",

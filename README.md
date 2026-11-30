@@ -74,3 +74,7 @@ npm test                          # build, then run the browser suites
 - `assets/fonts/`: DM Sans and DM Serif Display, under the SIL Open Font License (license files included).
 
 All plant illustrations, scenery, icons, the paper texture, the game design, and the synthesized sound effects were made for this project.
+
+## License
+
+[MIT](LICENSE) © 2026 Rafaela Gentry. You're welcome to learn from, remix, and reuse it; just keep the copyright notice. The bundled fonts keep their own SIL Open Font License.
