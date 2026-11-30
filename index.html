@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#252d43" />
+    <meta
+      name="description"
+      content="A little moonlight. A lot of possibility. Plant, water, and grow your own paper-cutout garden in seven gentle nights."
+    />
+    <title>Moon Garden — a little night-growing game</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#garden">Skip to garden</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="wordmark" href="./" aria-label="Moon Garden home"
+          ><svg viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              d="M28 5A15 15 0 1 0 34 29 13 13 0 0 1 28 5"
+              fill="currentColor"
+            />
+            <path
+              d="M19 33V21m0 6c-9 1-10-5-10-5 8-3 10 5 10 5m0-5c7 0 9-6 9-6-9-2-9 6-9 6"
+              fill="none"
+              stroke="#f3f0e7"
+              stroke-width="2"
+            /></svg
+          ><span>moon garden<span class="wordmark-dot">✦</span></span></a
+        >
+        <div class="header-note">A LITTLE NIGHT-GROWING GAME</div>
+        <nav class="header-actions" aria-label="Game controls">
+          <button
+            class="icon-button"
+            id="sound-button"
+            aria-label="Turn sound on"
+            aria-pressed="false"
+            title="Sound off"
+          >
+            <span id="sound-icon" aria-hidden="true">♪</span
+            ><span class="sound-label">Sound off</span>
+          </button>
+          <button class="text-button" id="help-button">
+            <span class="help-icon" aria-hidden="true">?</span> How to play
+          </button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">
+              <span class="tiny-star">✦</span> TEND TO SOMETHING SMALL
+            </p>
+            <h1 id="page-title">
+              A little moonlight.<br />
+              A lot of <em>possibility.</em>
+            </h1>
+          </div>
+          <p class="intro-copy">
+            The world can wait.<br />Plant a seed, follow the light,<br />and
+            see what grows.
+          </p>
+        </section>
+
+        <div class="game-layout">
+          <section class="garden-scene" aria-label="Your moonlit garden">
+            <div class="scene-topline">
+              <span class="night-badge"
+                ><span class="badge-dot"></span> NIGHT
+                <b id="night-number">01</b
+                ><span class="badge-divider">/</span>07</span
+              ><span class="scene-caption">a quiet place to begin</span
+              ><span class="mobile-goal" id="mobile-goal">0 / 8 blooms</span
+              ><button
+                id="reset-button"
+                class="scene-reset"
+                aria-label="Start a new garden"
+                title="Start a new garden"
+              >
+                ↺
+              </button>
+            </div>
+            <div class="sky" aria-hidden="true">
+              <div class="moon-halo"></div>
+              <div class="moon-paper">
+                <span class="moon-crater crater-one"></span
+                ><span class="moon-crater crater-two"></span
+                ><span class="moon-crater crater-three"></span>
+              </div>
+              <span class="sky-star star-one">✦</span
+              ><span class="sky-star star-two">✧</span
+              ><span class="sky-star star-three">✦</span
+              ><span class="sky-star star-four">✧</span
+              ><span class="sky-star star-five">✦</span
+              ><span class="sky-star star-six">·</span
+              ><span class="sky-star star-seven">·</span>
+              <div class="cloud cloud-one"></div>
+              <div class="cloud cloud-two"></div>
+              <div class="hill hill-back"></div>
+              <div class="hill hill-mid"></div>
+              <div class="hill hill-front"></div>
+              <svg class="landscape-leaf leaf-left" viewBox="0 0 100 240">
+                <path
+                  d="M50 240Q30 140 57 28"
+                  fill="none"
+                  stroke="#8c9a8e"
+                  stroke-width="5"
+                />
+                <path
+                  d="M46 171Q-7 165 5 115Q49 114 46 171M46 134Q88 122 91 75Q47 76 46 134M49 91Q10 72 29 36Q61 43 49 91M56 55Q83 38 70 2Q45 19 56 55"
+                  fill="#8c9a8e"
+                />
+              </svg>
+              <svg class="landscape-leaf leaf-right" viewBox="0 0 100 240">
+                <path
+                  d="M50 240Q30 140 57 28"
+                  fill="none"
+                  stroke="#aea1bf"
+                  stroke-width="4"
+                />
+                <path
+                  d="M46 171Q-7 165 5 115Q49 114 46 171M46 134Q88 122 91 75Q47 76 46 134M49 91Q10 72 29 36Q61 43 49 91M56 55Q83 38 70 2Q45 19 56 55"
+                  fill="#aea1bf"
+                />
+              </svg>
+            </div>
+            <div class="moon-message">
+              <span class="small-moon" aria-hidden="true">☾</span
+              ><span id="light-description"
+                >Moonlight is falling on columns 2 & 3</span
+              >
+            </div>
+            <div class="garden-wrapper">
+              <div class="column-labels" aria-hidden="true">
+                <span>1</span><span>2</span><span>3</span><span>4</span
+                ><span>5</span>
+              </div>
+              <div
+                id="garden"
+                class="garden-grid"
+                role="group"
+                aria-label="Garden plots, four rows and five columns"
+              ></div>
+              <div class="garden-ground" aria-hidden="true"></div>
+            </div>
+            <div class="scene-bottom">
+              <span
+                ><i class="light-key"></i> Moonlit soil grows your flowers</span
+              ><span class="scene-bottom-star" aria-hidden="true">✦</span
+              ><span id="next-light">Next night: columns 3 & 4</span>
+            </div>
+            <div
+              id="garden-toast"
+              class="garden-toast"
+              aria-hidden="true"
+            ></div>
+          </section>
+
+          <aside class="garden-tools" aria-label="Gardening tools and progress">
+            <div class="goal-top">
+              <p class="eyebrow">YOUR LITTLE MISSION</p>
+              <span class="goal-icon" aria-hidden="true">✿</span>
+            </div>
+            <h2>Let the night<br /><em>come to life.</em></h2>
+            <p class="mission-copy">
+              Grow <strong>8 flowers</strong> before the seventh night ends.
+              Every little bloom counts.
+            </p>
+            <div class="bloom-progress">
+              <span
+                ><b id="bloom-count">0</b
+                ><span class="progress-total"> / 8 blooms</span></span
+              ><span id="score-label">0 pts</span>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-label="Flowers bloomed"
+              aria-valuemin="0"
+              aria-valuemax="8"
+              aria-valuenow="0"
+            >
+              <span id="progress-fill"></span>
+            </div>
+            <div class="tool-heading">
+              <h3>Choose a little something</h3>
+              <span class="keyboard-hint">1–4</span>
+            </div>
+            <div
+              class="seed-tools"
+              role="group"
+              aria-label="Select seed or watering can"
+            >
+              <button
+                class="seed-tool selected"
+                data-tool="moonbell"
+                aria-pressed="true"
+              >
+                <span
+                  class="tool-art"
+                  id="moonbell-art"
+                  aria-hidden="true"
+                ></span
+                ><span class="tool-copy"
+                  ><strong>Moonbell</strong
+                  ><small>2 light to bloom <i>·</i> 10 pts</small></span
+                ><span class="tool-key" aria-hidden="true">1</span
+                ><span class="selected-mark" aria-hidden="true">✓</span>
+              </button>
+              <button class="seed-tool" data-tool="poppy" aria-pressed="false">
+                <span class="tool-art" id="poppy-art" aria-hidden="true"></span
+                ><span class="tool-copy"
+                  ><strong>Lunar poppy</strong
+                  ><small>2 light to bloom <i>·</i> 10 pts</small></span
+                ><span class="tool-key" aria-hidden="true">2</span
+                ><span class="selected-mark" aria-hidden="true">✓</span>
+              </button>
+              <button
+                class="seed-tool"
+                data-tool="starflower"
+                aria-pressed="false"
+              >
+                <span
+                  class="tool-art"
+                  id="starflower-art"
+                  aria-hidden="true"
+                ></span
+                ><span class="tool-copy"
+                  ><strong>Starflower</strong
+                  ><small>3 light to bloom <i>·</i> 20 pts</small></span
+                ><span class="tool-key" aria-hidden="true">3</span
+                ><span class="selected-mark" aria-hidden="true">✓</span>
+              </button>
+              <button
+                class="seed-tool water-tool"
+                data-tool="water"
+                aria-pressed="false"
+              >
+                <span class="tool-art water-art" aria-hidden="true"
+                  ><svg viewBox="0 0 60 60">
+                    <path d="M13 25h28l-3 25H17z" fill="#7e9ca5" />
+                    <path d="M36 29l12-10 5 6-14 15" fill="#7e9ca5" />
+                    <path
+                      d="M15 29C-2 18 4 8 17 15l5 11"
+                      fill="none"
+                      stroke="#7e9ca5"
+                      stroke-width="5"
+                    />
+                    <path
+                      d="M45 10l3 5m5-9 2 5m-1 10 3 5"
+                      stroke="#7e9ca5"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    /></svg></span
+                ><span class="tool-copy"
+                  ><strong>A little water</strong
+                  ><small>+1 growth at night's end</small></span
+                ><span class="tool-key" aria-hidden="true">4</span
+                ><span class="selected-mark" aria-hidden="true">✓</span>
+              </button>
+            </div>
+            <div class="action-budget">
+              <span><b id="actions-count">3</b> little actions left</span
+              ><span class="action-dots" aria-hidden="true"
+                ><i></i><i></i><i></i
+              ></span>
+            </div>
+            <button class="end-night" id="end-night-button">
+              <span>Let the moon work</span
+              ><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M6 18 18 6M6 6h12v12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <div class="under-button">
+              <span id="action-instruction"
+                >Choose a seed. Click an empty plot.</span
+              ><button
+                id="undo-button"
+                disabled
+                title="Undo your last action (Z)"
+              >
+                ↶ Undo
+              </button>
+            </div>
+          </aside>
+        </div>
+        <section class="field-notes" aria-label="Quick instructions">
+          <div class="field-note">
+            <span class="note-number">01</span>
+            <p>
+              <strong>Plant a possibility.</strong
+              ><span>Pick a seed, then an empty patch.</span>
+            </p>
+          </div>
+          <div class="field-note">
+            <span class="note-number">02</span>
+            <p>
+              <strong>Follow the moon.</strong
+              ><span>Lit soil gives 1 growth each night.</span>
+            </p>
+          </div>
+          <div class="field-note">
+            <span class="note-number">03</span>
+            <p>
+              <strong>Add a little kindness.</strong
+              ><span>Water gives 1 extra growth, anywhere.</span>
+            </p>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <span>Made of paper. Grown with patience.</span
+        ><span class="footer-center" aria-hidden="true">☾</span
+        ><span>Nothing to rush. Something to grow.</span>
+      </footer>
+    </div>
+
+    <div class="mobile-dock" role="region" aria-label="Quick garden tools">
+      <div class="dock-status">
+        <span id="dock-tool-name">Moonbell</span
+        ><span id="dock-actions">3 actions left</span>
+      </div>
+      <div class="dock-controls" role="group" aria-label="Quick garden tools">
+        <button
+          class="dock-tool selected"
+          data-tool="moonbell"
+          aria-label="Moonbell seed, 2 light to bloom, one action"
+          aria-pressed="true"
+        ></button>
+        <button
+          class="dock-tool"
+          data-tool="poppy"
+          aria-label="Lunar poppy seed, 2 light to bloom, one action"
+          aria-pressed="false"
+        ></button>
+        <button
+          class="dock-tool"
+          data-tool="starflower"
+          aria-label="Starflower seed, 3 light to bloom, one action"
+          aria-pressed="false"
+        ></button>
+        <button
+          class="dock-tool dock-water"
+          data-tool="water"
+          aria-label="Water, 1 extra growth at night’s end, one action"
+          aria-pressed="false"
+        ></button>
+        <button class="dock-end" id="dock-end-night">
+          End night <span aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </div>
+    <dialog id="help-dialog" class="paper-dialog" aria-labelledby="help-title">
+      <button
+        class="dialog-close"
+        data-close="help-dialog"
+        aria-label="Close how to play"
+      >
+        ×
+      </button>
+      <p class="eyebrow">A SMALL FIELD GUIDE</p>
+      <h2 id="help-title">Good things grow<br /><em>in the quiet.</em></h2>
+      <p>
+        You have <strong>seven nights</strong> to grow
+        <strong>eight flowers</strong>. There’s no timer. Take your time.
+      </p>
+      <ol class="help-steps">
+        <li>
+          <span>01</span>
+          <div>
+            <strong>Plant a seed</strong>
+            <p>
+              Select a flower and click an empty plot. Each seed uses one
+              action.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span>02</span>
+          <div>
+            <strong>Follow the light</strong>
+            <p>
+              Glowing columns give plants 1 growth when you end the night. The
+              moon moves each night; check the next columns below your garden.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span>03</span>
+          <div>
+            <strong>Water with care</strong>
+            <p>
+              Water a growing plant for 1 extra growth at night’s end, even in
+              the shade. Water uses one action and lasts one night.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span>04</span>
+          <div>
+            <strong>Let the moon work</strong>
+            <p>
+              You get 3 actions each night. End the night whenever you’re ready.
+              Bloomed flowers stay in your garden.
+            </p>
+          </div>
+        </li>
+      </ol>
+      <div class="help-tip">
+        A gentle hint: plant in the light, then water to help a flower bloom in
+        a single night. Three kinds of bloom earn a 30-point variety bonus.
+      </div>
+      <details>
+        <summary>Keyboard controls</summary>
+        <p>
+          <kbd>1</kbd>–<kbd>3</kbd> seeds · <kbd>4</kbd> water ·
+          <kbd>Arrow keys</kbd> move between plots · <kbd>Enter</kbd>/<kbd
+            >Space</kbd
+          >
+          use tool · <kbd>Z</kbd> undo · <kbd>N</kbd> end night ·
+          <kbd>?</kbd> field guide · <kbd>Esc</kbd> close
+        </p>
+      </details>
+      <button class="primary-dialog-button" data-close="help-dialog">
+        Let’s grow something
+        <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M6 18 18 6M6 6h12v12"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </dialog>
+
+    <dialog
+      id="welcome-dialog"
+      class="paper-dialog welcome-dialog"
+      aria-labelledby="welcome-title"
+    >
+      <p class="eyebrow">WELCOME TO YOUR MOON GARDEN</p>
+      <div class="welcome-art" aria-hidden="true">
+        <span class="welcome-moon">☾</span><span id="welcome-flower"></span
+        ><span class="welcome-spark">✦</span>
+      </div>
+      <h2 id="welcome-title">
+        A small garden.<br /><em>A beautiful beginning.</em>
+      </h2>
+      <p>
+        Grow <strong>8 flowers in 7 nights</strong>. Plant in the moonlight and
+        give your seedlings a little water. We’ve planted three to get you
+        started.
+      </p>
+      <p class="welcome-small">No timer. No hurry. Just you and the moon.</p>
+      <button class="primary-dialog-button" id="begin-button">
+        Step into the garden
+        <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M6 18 18 6M6 6h12v12"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg></button
+      ><button class="welcome-guide" id="welcome-help">
+        Read the field guide first
+      </button>
+    </dialog>
+
+    <dialog
+      id="reset-dialog"
+      class="paper-dialog compact-dialog"
+      aria-labelledby="reset-title"
+    >
+      <p class="eyebrow">A FRESH PATCH OF POSSIBILITY</p>
+      <h2 id="reset-title">Begin again?</h2>
+      <p>Your current garden will be replaced. Your personal best will stay.</p>
+      <div class="dialog-button-row">
+        <button class="secondary-dialog-button" data-close="reset-dialog">
+          Keep growing</button
+        ><button class="primary-dialog-button" id="confirm-reset">
+          New garden
+          <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M6 18 18 6M6 6h12v12"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </dialog>
+
+    <dialog
+      id="result-dialog"
+      class="paper-dialog result-dialog"
+      aria-labelledby="result-title"
+    >
+      <p class="eyebrow" id="result-eyebrow">THE SEVENTH NIGHT</p>
+      <div class="result-flowers" id="result-art" aria-hidden="true"></div>
+      <h2 id="result-title">Look what<br /><em>you grew.</em></h2>
+      <p id="result-message"></p>
+      <div class="result-stats">
+        <div>
+          <strong id="result-blooms">0</strong><span>flowers bloomed</span>
+        </div>
+        <div>
+          <strong id="result-score">0</strong><span>garden points</span>
+        </div>
+        <div><strong id="result-best">0</strong><span>personal best</span></div>
+      </div>
+      <p id="result-bonus" class="result-bonus"></p>
+      <button class="primary-dialog-button" id="play-again">
+        Grow another garden
+        <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M6 18 18 6M6 6h12v12"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg></button
+      ><button class="welcome-guide" data-close="result-dialog">
+        Stay and admire
+      </button>
+    </dialog>
+    <div
+      class="sr-only"
+      id="announcer"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "moon-garden",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An original, paper-cutout garden game in seven nights.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "check": "node --check app.js && node --check server.js && node --check build.js",
+    "test": "npm run build && node tests/run.cjs",
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.0",
+    "playwright": "1.57.0"
+  }
+}
